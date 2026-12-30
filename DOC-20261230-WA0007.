@@ -1,0 +1,21 @@
+<!DOCTYPE html> <!-- Tells the browser this is HTML5 -->
+<html lang="en"> <!-- Start of the page, in English -->
+<head> <!-- Start of page settings -->
+<meta charset="UTF-8"> <!-- Supports all characters -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> <!-- Fits phone screens -->
+<title>Quiz Game</title> <!-- Name shown on the browser tab -->
+<link rel="stylesheet" href="style.css"> <!-- Loads the CSS file -->
+</head> <!-- End of page settings -->
+<body> <!-- Start of visible content -->
+<main> <!-- The quiz card -->
+  <h1>Quiz Game</h1> <!-- Heading -->
+  <progress id="bar" max="20" value="0"></progress> <!-- Shows questions answered -->
+  <p id="status"></p> <!-- Shows question number and score -->
+  <h2 id="question" aria-live="polite"></h2> <!-- Question text, read by screen readers -->
+  <div id="options"></div> <!-- Answer buttons go here -->
+  <div id="result" hidden></div> <!-- Final result goes here -->
+  <button id="next" hidden>Next question</button> <!-- Hidden until you answer -->
+</main> <!-- End of the card -->
+<script src="script.js"></script> <!-- Loads the JavaScript file -->
+</body> <!-- End of visible content -->
+</html> <!-- End of the page -->

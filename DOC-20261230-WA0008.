@@ -1,0 +1,23 @@
+:root { color-scheme: light; --card: #ffffff; --ink: #1d1b3a; --soft: #f1efff; --main: #5b3fd9; } /* Light theme colours */
+@media (prefers-color-scheme: dark) { /* Applies when the device is in dark mode */
+  :root { color-scheme: dark; --card: #1d1b33; --ink: #f2f0ff; --soft: #2b2850; --main: #a996ff; } /* Dark theme colours */
+} /* End of dark mode */
+* { box-sizing: border-box; } /* Padding stays inside element widths */
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; background: linear-gradient(135deg, #3a1c9e, #0f8b8d); font-family: "Trebuchet MS", Verdana, sans-serif; } /* Centres the card on a gradient */
+main { width: 100%; max-width: 540px; padding: 24px; background: var(--card); color: var(--ink); border-radius: 24px; box-shadow: 0 20px 50px #0006; } /* Rounded floating card */
+h1 { margin: 0 0 16px; text-align: center; color: var(--main); } /* Centred coloured title */
+h2 { font-size: 1.3rem; line-height: 1.4; } /* Question text size */
+progress { width: 100%; height: 12px; accent-color: #ff9f1c; } /* Orange progress bar */
+#status { font-weight: bold; text-align: center; } /* Question number and score */
+button { display: block; width: 100%; margin-top: 12px; padding: 14px 18px; font: inherit; text-align: left; border: 2px solid transparent; border-radius: 14px; background: var(--soft); color: var(--ink); cursor: pointer; transition: transform 0.15s; } /* Answer button style */
+button:hover:enabled { transform: translateY(-2px); border-color: var(--main); } /* Lifts a button on hover */
+button:focus-visible { outline: 3px solid #ff9f1c; } /* Outline for keyboard users */
+button:disabled { cursor: default; } /* Normal cursor once locked */
+.right { background: #bfe8c5; color: #0d3d18; border-color: #1b7a32; } /* Green for correct */
+.wrong { background: #f8c9c6; color: #5c100c; border-color: #b3261e; } /* Red for wrong */
+#next { background: #5b3fd9; color: #fff; text-align: center; font-weight: bold; } /* Main action button */
+[hidden] { display: none !important; } /* Keeps hidden items hidden */
+.circle { width: 160px; height: 160px; margin: 16px auto; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#1fa64a var(--percent), #d9534f 0); } /* Result ring: green is correct */
+.circle span { width: 124px; height: 124px; border-radius: 50%; display: grid; place-items: center; background: var(--card); font-size: 2rem; font-weight: bold; } /* Percentage inside the ring */
+#result p { text-align: center; } /* Centres the result text */
+#result li { margin-bottom: 10px; line-height: 1.4; } /* Spaces the review list */

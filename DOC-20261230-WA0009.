@@ -1,0 +1,100 @@
+const quiz = [ // List of questions: [question, four options, index of correct option (0-3)]
+  ["What is the capital of India?", ["Mumbai", "New Delhi", "Kolkata", "Chennai"], 1], // Q1: geography
+  ["Which planet is known as the Red Planet?", ["Venus", "Jupiter", "Mars", "Saturn"], 2], // Q2: space
+  ["What does HTML stand for?", ["HyperText Markup Language", "HighText Machine Language", "Hyper Tool Multi Language", "Home Text Markup Language"], 0], // Q3: web
+  ["How many continents are there?", ["5", "6", "8", "7"], 3], // Q4: geography
+  ["What is the largest ocean?", ["Atlantic", "Pacific", "Indian", "Arctic"], 1], // Q5: geography
+  ["What is 9 × 8?", ["72", "81", "64", "69"], 0], // Q6: maths
+  ["Which gas do plants mainly absorb?", ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], 2], // Q7: science
+  ["Which language styles web pages?", ["HTML", "CSS", "SQL", "XML"], 1], // Q8: web
+  ["What is the chemical symbol for water?", ["O2", "CO2", "HO", "H2O"], 3], // Q9: chemistry
+  ["Who wrote Romeo and Juliet?", ["Charles Dickens", "Mark Twain", "William Shakespeare", "Jane Austen"], 2], // Q10: literature
+  ["How many days are in a leap year?", ["366", "365", "364", "367"], 0], // Q11: calendar
+  ["What is the largest mammal?", ["Elephant", "Blue whale", "Giraffe", "Hippopotamus"], 1], // Q12: animals
+  ["Which is the smallest prime number?", ["0", "1", "3", "2"], 3], // Q13: maths
+  ["In which direction does the Sun rise?", ["West", "North", "East", "South"], 2], // Q14: nature
+  ["Which keyword declares a constant in JavaScript?", ["var", "const", "let", "static"], 1], // Q15: coding
+  ["What is the boiling point of water at sea level?", ["100 °C", "90 °C", "120 °C", "80 °C"], 0], // Q16: science
+  ["Which organ pumps blood?", ["Lungs", "Liver", "Heart", "Kidney"], 2], // Q17: body
+  ["Which country is famous for the pyramids of Giza?", ["Mexico", "Peru", "Sudan", "Egypt"], 3], // Q18: history
+  ["How many sides does a hexagon have?", ["5", "6", "7", "8"], 1], // Q19: shapes
+  ["What does CPU stand for?", ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Control Power Unit"], 0] // Q20: computers
+]; // End of the question list
+
+const $ = id => document.getElementById(id); // Shortcut to find an element by its id
+let current = 0; // Position of the current question
+let score = 0; // Number of correct answers
+let missed = []; // Remembers wrongly answered questions
+
+function showStatus() { // Updates the text above the question
+  $("status").textContent = `Question ${current + 1} of ${quiz.length}. Score: ${score}`; // Writes number and score
+} // End of showStatus
+
+function showQuestion() { // Displays the current question
+  const [text, options] = quiz[current]; // Gets its text and options
+  $("question").textContent = text; // Puts the question on screen
+  $("options").innerHTML = ""; // Clears the old buttons
+  $("next").hidden = true; // Hides the Next button
+  $("result").hidden = true; // Hides the result area
+  showStatus(); // Refreshes number and score
+  options.forEach((option, i) => { // Repeats for each option
+    const button = document.createElement("button"); // Makes a new button
+    button.textContent = option; // Labels it with the option
+    button.onclick = () => checkAnswer(i); // Checks this option when clicked
+    $("options").appendChild(button); // Adds the button to the page
+  }); // End of the loop
+} // End of showQuestion
+
+function checkAnswer(choice) { // Runs when an option is clicked
+  const correct = quiz[current][2]; // Gets the correct option's index
+  const buttons = $("options").children; // Gets the four buttons
+  for (const button of buttons) button.disabled = true; // Stops a second answer
+  buttons[correct].className = "right"; // Turns the correct one green
+  buttons[correct].textContent += " ✓"; // Marks it with a tick too
+  if (choice === correct) { // If the player was right
+    score++; // Adds one point
+  } else { // Otherwise
+    buttons[choice].className = "wrong"; // Turns the chosen one red
+    buttons[choice].textContent += " ✗"; // Marks it with a cross too
+    missed.push(quiz[current]); // Saves the question for review
+  } // End of the check
+  $("bar").value = current + 1; // Moves the progress bar
+  showStatus(); // Shows the new score
+  $("next").textContent = current === quiz.length - 1 ? "See result" : "Next question"; // Changes label on the last question
+  $("next").hidden = false; // Shows the Next button
+} // End of checkAnswer
+
+function showResult() { // Displays the final screen
+  const percent = Math.round(score / quiz.length * 100); // Converts score to a percentage
+  const message = percent >= 75 ? "🏆 Excellent work!" : percent >= 50 ? "👍 Good job!" : "📚 Keep practising!"; // Picks a message
+  const review = missed.map(([text, options, answer]) => `<li>${text}<br><b>Answer: ${options[answer]}</b></li>`).join(""); // Lists missed questions
+  $("question").textContent = "Your result"; // Changes the heading
+  $("status").textContent = message; // Shows the message
+  $("options").innerHTML = ""; // Removes answer buttons
+  // Builds the ring, the totals and the review list (next five lines)
+  $("result").innerHTML = `
+    <div class="circle" style="--percent: ${percent}%"><span>${percent}%</span></div>
+    <p>Correct: <b>${score}</b>, wrong: <b>${quiz.length - score}</b>, total: <b>${quiz.length}</b></p>
+    ${review ? `<h3>Review these</h3><ul>${review}</ul>` : "<p>You got every question right!</p>"}
+  `; // End of the result layout
+  $("result").hidden = false; // Makes the result visible
+  $("next").textContent = "Play again"; // Turns Next into a restart button
+  current = quiz.length; // Marks the quiz as finished
+} // End of showResult
+
+$("next").onclick = () => { // Runs when Next is clicked
+  if (current === quiz.length) { // If the result screen is showing
+    current = 0; // Back to the first question
+    score = 0; // Resets the score
+    missed = []; // Clears the missed list
+    $("bar").value = 0; // Empties the progress bar
+    showQuestion(); // Starts again
+  } else if (current === quiz.length - 1) { // If this was the last question
+    showResult(); // Shows the final score
+  } else { // Otherwise
+    current++; // Moves to the next question
+    showQuestion(); // Displays it
+  } // End of the conditions
+}; // End of the click handler
+
+showQuestion(); // Starts the game when the page loads
